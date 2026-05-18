@@ -1,0 +1,13 @@
+name: botija
+
+services:
+  api:
+    container_name: botija
+    build: .
+    ports:
+      - "8198:8198"
+    environment:
+      - API_TOKEN=${API_TOKEN}
+      - STRATEGIES=${STRATEGIES}
+      - STRATEGY_TIMEOUT=${STRATEGY_TIMEOUT}
+    restart: unless-stopped
